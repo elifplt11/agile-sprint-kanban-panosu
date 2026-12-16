@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agile Sprint & Kanban Panosu</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="topbar">
+        <h1>Sprint #14 — Kanban Görev Panosu</h1>
+        <form id="taskForm" class="task-form">
+            <input type="text" id="taskTitle" placeholder="Yeni görev başlığı..." required>
+            <input type="text" id="taskAssignee" placeholder="Sorumlu kişi" required>
+            <select id="taskPriority">
+                <option value="low">Düşük Öncelik</option>
+                <option value="medium" selected>Orta Öncelik</option>
+                <option value="high">Yüksek Öncelik</option>
+            </select>
+            <input type="number" id="taskPoints" min="1" max="13" value="3" title="Story Points">
+            <button type="submit">+ Görev Ekle</button>
+        </form>
+    </header>
+
+    <main class="board">
+        <section class="column" data-status="todo">
+            <div class="column-header">
+                <h2>Yapılacaklar (To Do)</h2>
+                <span class="count" id="count-todo">0</span>
+            </div>
+            <div class="task-list" id="todo"></div>
+        </section>
+
+        <section class="column" data-status="inprogress">
+            <div class="column-header">
+                <h2>Devam Edenler (In Progress)</h2>
+                <span class="count" id="count-inprogress">0</span>
+            </div>
+            <div class="task-list" id="inprogress"></div>
+        </section>
+
+        <section class="column" data-status="done">
+            <div class="column-header">
+                <h2>Tamamlananlar (Done)</h2>
+                <span class="count" id="count-done">0</span>
+            </div>
+            <div class="task-list" id="done"></div>
+        </section>
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
